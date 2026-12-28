@@ -253,7 +253,7 @@ export default function ProfileWorkspace() {
         <section className="overflow-hidden rounded-3xl border border-white/80 bg-white/75 shadow-[0_12px_40px_rgba(0,0,0,0.06)] backdrop-blur-xl">
           {/* Cover */}
           <div
-            className="relative h-48 w-full sm:h-60"
+            className="relative z-0 h-48 w-full sm:h-60"
             style={{
               background: profile.coverUrl ? undefined : profile.coverGradient,
             }}
@@ -279,11 +279,11 @@ export default function ProfileWorkspace() {
           </div>
 
           {/* Profile Info */}
-          <div className="px-6 pb-7 sm:px-8">
-            <div className="-mt-12 flex flex-col gap-4 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex items-end gap-4">
-                {/* Avatar */}
-                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-3xl border-4 border-white bg-zinc-950 shadow-lg sm:h-28 sm:w-28">
+          <div className="relative z-10 px-6 pb-7 pt-4 sm:px-8 sm:pt-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-5">
+                {/* Avatar (Only avatar overlaps the cover image) */}
+                <div className="relative -mt-16 h-24 w-24 shrink-0 overflow-hidden rounded-3xl border-4 border-white bg-zinc-950 shadow-lg sm:-mt-20 sm:h-28 sm:w-28">
                   {profile.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -306,18 +306,19 @@ export default function ProfileWorkspace() {
                   </button>
                 </div>
 
-                <div className="pb-1">
+                {/* Name & Handle (Always cleanly below the cover image) */}
+                <div className="pb-0.5">
                   <h1 className="text-2xl font-medium tracking-tight text-zinc-950 sm:text-3xl">
                     {profile.displayName}
                   </h1>
-                  <p className="text-xs text-zinc-500 sm:text-sm">
+                  <p className="mt-0.5 text-xs text-zinc-500 sm:text-sm">
                     @{profile.handle} · {profile.role}
                   </p>
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5 sm:pt-1">
                 <button
                   type="button"
                   onClick={() => {
