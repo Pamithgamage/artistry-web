@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -22,26 +24,30 @@ const sidebarSections = [
   {
     title: "Workspace",
     items: [
-      { label: "My projects", icon: FolderKanban, href: "#projects" },
-      { label: "My Assets", icon: Layers, href: "#assets" },
-      { label: "Brand Kits", icon: Palette, href: "#brand-kits" },
+      { label: "My projects", icon: FolderKanban, href: "/my-projects" },
+      { label: "My Assets", icon: Layers, href: "/my-assets" },
+      { label: "Brand Kits", icon: Palette, href: "/brand-kits" },
     ],
   },
   {
     title: "Tools",
     items: [
-      { label: "Documents", icon: FileText, href: "#documents" },
-      { label: "AI Generation History", icon: History, href: "#history" },
-      { label: "My Downloads", icon: Download, href: "#downloads" },
+      { label: "Documents", icon: FileText, href: "/documents" },
+      {
+        label: "AI Generation History",
+        icon: History,
+        href: "/ai-generation-history",
+      },
+      { label: "My Downloads", icon: Download, href: "/my-downloads" },
     ],
   },
   {
     title: "Account",
     items: [
-      { label: "Settings", icon: Settings, href: "#settings" },
-      { label: "Plans & Pricing", icon: CreditCard, href: "#pricing" },
-      { label: "Help & Support", icon: HelpCircle, href: "#support" },
-      { label: "Report Issues", icon: AlertCircle, href: "#report" },
+      { label: "Settings", icon: Settings, href: "/settings" },
+      { label: "Plans & Pricing", icon: CreditCard, href: "/pricing" },
+      { label: "Help & Support", icon: HelpCircle, href: "/help" },
+      { label: "Report Issues", icon: AlertCircle, href: "/report-issues" },
     ],
   },
 ];
@@ -49,6 +55,7 @@ const sidebarSections = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,7 +87,7 @@ export default function Navbar() {
         </button>
 
         {/* Center: Fixed Logo Image Only */}
-        <a
+        <Link
           href="/"
           className="pointer-events-auto absolute left-1/2 -translate-x-1/2 flex items-center justify-center transition-transform duration-300 hover:scale-[1.03]"
         >
@@ -91,7 +98,7 @@ export default function Navbar() {
               isScrolled ? "h-8 md:h-9" : "h-9 md:h-10"
             }`}
           />
-        </a>
+        </Link>
 
         {/* Right spacer */}
         <div className="w-11" />
@@ -140,16 +147,25 @@ export default function Navbar() {
                       <ul className="space-y-1">
                         {section.items.map((item) => {
                           const Icon = item.icon;
+                          const isActive = pathname === item.href;
                           return (
                             <li key={item.label}>
-                              <a
+                              <Link
                                 href={item.href}
                                 onClick={() => setIsOpen(false)}
-                                className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/85 hover:text-white hover:bg-white/15 transition-all duration-200"
+                                className={`flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-all duration-200 ${
+                                  isActive
+                                    ? "bg-white/20 text-white font-medium shadow-sm"
+                                    : "text-white/85 hover:text-white hover:bg-white/15"
+                                }`}
                               >
-                                <Icon className="w-4 h-4 text-white/70" />
+                                <Icon
+                                  className={`w-4 h-4 ${
+                                    isActive ? "text-white" : "text-white/70"
+                                  }`}
+                                />
                                 <span>{item.label}</span>
-                              </a>
+                              </Link>
                             </li>
                           );
                         })}
@@ -160,10 +176,14 @@ export default function Navbar() {
               </div>
 
               <div className="pt-5 mt-6 border-t border-white/15">
-                <a
-                  href="#profile"
+                <Link
+                  href="/profile"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 transition-all duration-200"
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-200 ${
+                    pathname === "/profile"
+                      ? "bg-white/25 ring-1 ring-white/30"
+                      : "bg-white/10 hover:bg-white/20"
+                  }`}
                 >
                   <div className="w-8 h-8 rounded-full bg-teal-500/30 border border-white/30 flex items-center justify-center">
                     <User className="w-4 h-4 text-white" />
@@ -174,7 +194,7 @@ export default function Navbar() {
                       Manage account
                     </span>
                   </div>
-                </a>
+                </Link>
               </div>
             </motion.aside>
           </>

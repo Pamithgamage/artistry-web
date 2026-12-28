@@ -36,7 +36,7 @@ export default function PlatformIntroSection() {
 
       <div className="mt-12 text-center">
         <a
-          href="#how-it-works"
+          href="/services"
           className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full text-xs font-medium text-neutral-900 border border-black/10 glass-card hover:bg-neutral-900 hover:text-white transition-all duration-300 group"
         >
           <span>Learn More</span>

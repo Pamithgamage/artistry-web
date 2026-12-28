@@ -641,7 +641,7 @@ export default function LogoDesignerWorkspace() {
 
               <div className="text-center mt-3">
                 <a
-                  href="#prompt-guide"
+                  href="/prompt-guide"
                   className="text-[11px] text-white/70 underline underline-offset-4 hover:text-white transition-colors"
                 >
                   Exactly how to write the prompt

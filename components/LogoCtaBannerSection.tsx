@@ -2,7 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { Cinzel } from "next/font/google";
 import { motion } from "framer-motion";
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["400"],
+});
 
 // ඔබේ සැබෑ Cloudinary direct .mp4 video link එක මෙතනට දාන්න
 const CLOUDINARY_VIDEO_URL =
@@ -49,9 +55,9 @@ export default function LogoCtaBannerSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 max-w-3xl mx-auto px-6 text-center"
+          className={`${cinzel.className} relative z-10 max-w-3xl mx-auto px-6 text-center font-normal tracking-[0]`}
         >
-          <h2 className="font-serif text-xl sm:text-2xl md:text-3xl text-white tracking-[0.04em] leading-snug uppercase drop-shadow-sm">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-normal text-white tracking-[0] leading-snug uppercase drop-shadow-sm">
             Beyond the Perfect Logo, Lies the <br className="hidden sm:block" />{" "}
             Art of True Identity.
           </h2>
@@ -59,7 +65,7 @@ export default function LogoCtaBannerSection() {
           <button
             type="button"
             onClick={() => router.push("/logo-designer")}
-            className="mt-6 inline-flex items-center justify-center px-8 py-2.5 rounded-full glass-light text-xs md:text-sm font-medium text-white hover:bg-white/25 hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg cursor-pointer"
+            className="mt-6 inline-flex items-center justify-center px-8 py-2.5 rounded-full glass-light text-xs md:text-sm font-normal tracking-[0] text-white hover:bg-white/25 hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg cursor-pointer"
           >
             Create Now
           </button>

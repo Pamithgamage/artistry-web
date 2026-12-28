@@ -16,8 +16,8 @@ export default function CreatorCardsSection() {
       router.push("/social-media-designer");
       return;
     }
-    if (title === "Video Creator") {
-      router.push("/video-editor");
+    if (title === "Packaging Designer") {
+      router.push("/packaging-designer");
       return;
     }
   };
@@ -120,7 +120,7 @@ export default function CreatorCardsSection() {
 
           <motion.button
             type="button"
-            onClick={() => handleCardClick("Video Creator")}
+            onClick={() => handleCardClick("Packaging Designer")}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -130,7 +130,7 @@ export default function CreatorCardsSection() {
           >
             <img
               src="/images/video-card.jpg"
-              alt="Video Creator"
+              alt="Packaging Designer"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/30 to-black/35" />
@@ -138,11 +138,10 @@ export default function CreatorCardsSection() {
             <div className="relative z-10 p-6 h-full flex flex-col justify-between">
               <div>
                 <h3 className="text-white text-xl font-medium tracking-tight leading-snug">
-                  Video <br /> Creator
+                  Packaging <br /> Designer
                 </h3>
                 <p className="mt-3 text-xs text-white/75 leading-relaxed max-w-[200px]">
-                  Easily enhance your already beautiful visuals - experience
-                  everything; it’s all here, just for you.
+                  Elevate your product with beautifully crafted packaging. Experience creativity, quality, and design - everything you need, all in one place.
                 </p>
               </div>
 
